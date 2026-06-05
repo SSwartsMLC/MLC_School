@@ -1,0 +1,129 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    triggerQueries:
+      - start
+      - build an agent
+      - create an agent
+      - I need an agent
+      - help me build
+      - new agent
+      - make an agent
+      - I want to build
+  actions:
+    - kind: SendActivity
+      id: intro
+      activity: "Great! Let's build your agent. I'll ask you 6 quick questions."
+
+    - kind: Question
+      id: askRole
+      variable: init:Topic.UserRole
+      prompt: |
+        **Question 1 of 6**
+        What is your role at the school?
+        - Teacher
+        - Administrator / Office staff
+        - Principal / Deputy Principal
+        - Counsellor
+        - IT Coordinator
+        - Other
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askPurpose
+      variable: init:Topic.AgentPurpose
+      prompt: |
+        **Question 2 of 6**
+        Describe in one or two sentences what you want your agent
+        to help people do. (e.g. "Answer parent questions about
+        enrolment" or "Help teachers write lesson plans")
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askAudience
+      variable: init:Topic.Audience
+      prompt: |
+        **Question 3 of 6**
+        Who will be using this agent?
+        - Teachers only
+        - Parents
+        - Students
+        - Office / admin staff
+        - Everyone at the school
+        - Mixed audience
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askSystems
+      variable: init:Topic.Systems
+      prompt: |
+        **Question 4 of 6**
+        Does this agent need to connect to any school systems?
+        (e.g. SEQTA, Compass, Google Classroom, SharePoint,
+        Outlook, Teams — or type "none" if not sure)
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askScope
+      variable: init:Topic.Scope
+      prompt: |
+        **Question 5 of 6**
+        Should the agent stay strictly on topic, or is it OK
+        for it to handle general questions too?
+        - Strictly on topic only
+        - General questions are fine
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askActions
+      variable: init:Topic.Actions
+      prompt: |
+        **Question 6 of 6**
+        Should the agent be able to TAKE ACTIONS
+        (e.g. send an email, submit a form, update a record)
+        — or only PROVIDE INFORMATION AND ADVICE?
+        - Information and advice only
+        - Take actions too
+      entity: StringPrebuiltEntity
+
+    - kind: SendActivity
+      id: confirmSummary
+      activity: |
+        Thanks! Here's what I've captured:
+
+        - **Your role:** {Topic.UserRole}
+        - **Agent purpose:** {Topic.AgentPurpose}
+        - **Audience:** {Topic.Audience}
+        - **Systems:** {Topic.Systems}
+        - **Scope:** {Topic.Scope}
+        - **Actions:** {Topic.Actions}
+
+        Does this sound right? Type **yes** to get your template,
+        or **no** to start over.
+
+    - kind: Question
+      id: confirmYesNo
+      variable: init:Topic.Confirmed
+      prompt: "Yes or No?"
+      entity: BooleanPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: checkConfirmed
+      conditions:
+        - id: ifYes
+          condition: =Topic.Confirmed = true
+          actions:
+            - kind: BeginDialog
+              id: goToMatch
+              dialog: Topic.MatchTemplate
+        - id: ifNo
+          condition: =Topic.Confirmed = false
+          actions:
+            - kind: SendActivity
+              id: restart
+              activity: "No problem! Let's start over."
+            - kind: BeginDialog
+              id: restartBuild
+              dialog: Topic.StartBuild

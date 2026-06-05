@@ -1,0 +1,4 @@
+releases/*.zip
+*.log
+.env
+node_modules/

@@ -1,0 +1,18 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnConversationStart
+  id: conversationStart
+  actions:
+    - kind: SendActivity
+      id: welcomeMessage
+      activity: |
+        👋 Welcome to the **School Agent Builder**!
+
+        I help school administrators and teachers design and build
+        their own Microsoft Copilot agents — no coding needed.
+
+        I'll ask you a few quick questions, then give you a
+        ready-to-use agent template you can copy directly into
+        Microsoft Copilot Studio.
+
+        Type **start** whenever you're ready, or ask me anything!

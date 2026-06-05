@@ -1,0 +1,20 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnUnknownIntent
+  id: fallback
+  actions:
+    - kind: SendActivity
+      id: fallbackMessage
+      activity: |
+        I'm not sure I understood that. Here's what I can help you build:
+
+        - 📧 **Parent Communication** agent
+        - 📚 **Lesson Plan Builder** agent
+        - 💚 **Student Wellbeing Check-In** agent
+        - 📋 **Staff Admin Helper** agent
+        - 🏫 **Enrolment Guide** agent
+        - 📖 **School Policy Q&A** agent
+        - ✏️ **Custom** agent (something else)
+
+        Type one of the above, or type **start** to go through
+        the full guided question process.

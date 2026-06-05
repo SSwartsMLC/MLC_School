@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <chatbots>
+    <chatbot>
+      <schemaname>sab_SchoolAgentBuilder</schemaname>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+      <authenticationmode>1</authenticationmode>
+      <authenticationtrigger>0</authenticationtrigger>
+      <ispreviewmode>0</ispreviewmode>
+      <language>1033</language>
+      <LocalizedNames>
+        <LocalizedName description="School Agent Builder" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions>
+        <Description description="Helps school staff design and build their own Microsoft Copilot agents by asking structured questions and generating copy-paste templates." languagecode="1033" />
+      </Descriptions>
+    </chatbot>
+  </chatbots>
+</ImportExportXml>

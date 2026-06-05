@@ -1,0 +1,26 @@
+{
+  "schema": "1.0",
+  "name": "sab_SchoolAgentBuilder",
+  "displayName": "School Agent Builder",
+  "description": "Helps school staff design and build their own Microsoft Copilot agents by asking structured questions and generating copy-paste templates.",
+  "language": "en-US",
+  "authenticationMode": "None",
+  "topics": [
+    "Greeting",
+    "StartBuild",
+    "ParentComms",
+    "LessonPlanning",
+    "StudentWellbeing",
+    "StaffAdmin",
+    "Enrolment",
+    "PolicyQA",
+    "CustomBuild",
+    "Escalate",
+    "Goodbye"
+  ],
+  "systemTopics": [
+    "ConversationStart",
+    "Fallback"
+  ],
+  "version": "1.0.0"
+}

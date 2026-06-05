@@ -1,0 +1,109 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    triggerQueries:
+      - something else
+      - different task
+      - custom agent
+      - other type
+      - not in the list
+      - my own agent
+      - unique task
+  actions:
+    - kind: SendActivity
+      id: customIntro
+      activity: |
+        No problem! I'll build a custom template based on
+        your specific needs. Let me ask a few more questions.
+
+    - kind: Question
+      id: askCustomTask
+      variable: init:Topic.CustomTask
+      prompt: "Describe the task your agent needs to handle in 2-3 sentences."
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askCustomTrigger
+      variable: init:Topic.CustomTrigger
+      prompt: |
+        What phrases or keywords should trigger this agent?
+        (List 3-5 example things a user might type to start
+        the conversation)
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askCustomSteps
+      variable: init:Topic.CustomSteps
+      prompt: |
+        What are the key steps or questions the agent needs
+        to work through? List them in order if possible.
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askCustomOutput
+      variable: init:Topic.CustomOutput
+      prompt: |
+        What should the agent produce at the end?
+        (e.g. a drafted document, a completed form, an answer,
+        a submitted request, an email)
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askCustomEscalate
+      variable: init:Topic.CustomEscalate
+      prompt: |
+        Are there any situations where the agent should stop
+        and hand off to a human? If yes, describe them.
+        (Type "none" if not applicable)
+      entity: StringPrebuiltEntity
+
+    - kind: SendActivity
+      id: generateCustomTemplate
+      activity: |
+        ✅ **Here is your Custom Agent template.**
+        Copy everything between the lines into Copilot Studio
+        → Agent Instructions field.
+
+        ---
+
+        AGENT NAME: [GIVE YOUR AGENT A NAME]
+
+        DESCRIPTION:
+        {Topic.CustomTask}
+
+        INSTRUCTIONS:
+        You are a [ROLE] assistant for [SCHOOL NAME].
+        Your job is to help [AUDIENCE] with:
+        {Topic.CustomTask}
+
+        When someone starts a conversation, ask these questions
+        ONE AT A TIME:
+        {Topic.CustomSteps}
+
+        Based on their answers, produce:
+        {Topic.CustomOutput}
+
+        TRIGGER PHRASES:
+        {Topic.CustomTrigger}
+
+        ESCALATION:
+        {Topic.CustomEscalate}
+
+        RULES:
+        - Ask only one question at a time.
+        - Confirm all details before taking any action.
+        - Stay on topic — refer other questions to [CONTACT].
+        - Keep all information confidential.
+
+        SCOPE: [TASK AREA] only.
+
+        ---
+
+        💡 **Next steps:**
+        1. Replace all [PLACEHOLDERS] with your school details
+        2. Review the question sequence and adjust if needed
+        3. Paste into Copilot Studio → Instructions field
+        4. Add trigger phrases as a new Topic
+        5. Test with 5 real example conversations before publishing

@@ -1,0 +1,24 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    triggerQueries:
+      - goodbye
+      - bye
+      - thanks
+      - thank you
+      - done
+      - finished
+      - that's all
+      - exit
+  actions:
+    - kind: SendActivity
+      id: goodbye
+      activity: |
+        You're welcome! Good luck building your agent. 🎓
+
+        When you're ready to build another one, just come back
+        and type **start**.
+
+        — School Agent Builder
